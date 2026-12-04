@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scientific Training and Events | Wellcome Sanger Institute</title>
+<meta name="description" content="Open genomics course materials from the Wellcome Sanger Institute Scientific Training and Events team.">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/339134704?s=64&v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Wellcome Sanger Institute palette (Brand and Design Kit) */
+:root{
+  --blue:#2D3A87;        /* Sanger Blue */
+  --dark:#232642;        /* Sanger Dark Blue */
+  --mid:#597FBA;         /* Sanger Medium Blue */
+  --light:#B2C9D3;       /* Sanger Light Blue */
+  --white:#ffffff;
+  --yellow:#FBC02D;      /* secondary: used once, for the main call to action */
+  --font:"Roboto", Arial, Helvetica, sans-serif;  /* Arial is the brand fallback */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:var(--font);font-size:1.0625rem;line-height:1.6;color:var(--dark);background:var(--white);text-align:left}
+a{color:var(--blue);font-weight:700;text-decoration:none}
+a:hover{color:var(--dark)}
+a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--dark)}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--font);font-weight:700;line-height:1.15;margin:0 0 .6em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--blue)}
+h3{font-size:1.2rem}
+p{max-width:40rem;margin:0 0 1em}
+
+/* Header: logo shown as supplied, unaltered, on white with clear space */
+.top{background:var(--white);border-bottom:1px solid var(--light)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;padding-top:1rem;padding-bottom:1rem}
+.logo{display:flex;align-items:center;gap:1rem;color:var(--dark)}
+.logo img{width:64px;height:64px;display:block}
+.logo span{font-weight:700;font-size:1.05rem;line-height:1.25}
+.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+.top nav a{color:var(--dark);font-weight:400}
+.top nav a:hover{color:var(--blue);font-weight:400}
+
+/* Hero: Sanger Dark Blue with the square pattern */
+.hero{background:var(--dark);color:var(--white);overflow:hidden}
+.hero .wrap{display:grid;gap:2.5rem;grid-template-columns:1fr;align-items:center;padding-top:4rem;padding-bottom:4rem}
+@media(min-width:56rem){.hero .wrap{grid-template-columns:1.25fr 1fr}}
+.hero p{font-size:1.2rem;color:var(--light)}
+.btns{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.btn{display:inline-block;padding:.85rem 1.4rem;font-weight:700;border:2px solid var(--white);color:var(--white)}
+.btn:hover{background:var(--white);color:var(--dark)}
+.btn.main{background:var(--yellow);border-color:var(--yellow);color:var(--dark)}
+.btn.main:hover{background:var(--white);border-color:var(--white)}
+.pattern{width:100%;max-width:26rem;height:auto;justify-self:end}
+
+/* Sections */
+section{padding:4rem 0}
+section.tint{background:var(--light)}
+.split{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:48rem){.split{grid-template-columns:1fr 1.3fr;gap:4rem}}
+
+
+/* Category menus */
+.browse{background:var(--light);padding:2rem 0 2.5rem}
+.browse h2{font-size:1.4rem;margin-bottom:1rem}
+.menus{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+.menu{position:relative}
+.menu summary{list-style:none;cursor:pointer;background:var(--white);color:var(--blue);font-weight:700;border:2px solid var(--blue);padding:.8rem 3rem .8rem 1.2rem;position:relative;min-width:14rem}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";position:absolute;right:1.1rem;top:50%;width:.9rem;height:.6rem;margin-top:-.3rem;background:var(--blue);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .15s}
+.menu[open] summary{background:var(--blue);color:var(--white)}
+.menu[open] summary::after{background:var(--white);transform:rotate(180deg)}
+.menu summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;box-shadow:0 0 0 6px var(--dark)}
+.menu .count{font-weight:400;margin-left:.4rem}
+.panel{position:absolute;z-index:20;left:0;top:100%;width:min(22rem,calc(100vw - 3rem));background:var(--white);border:2px solid var(--blue);border-top:0;padding:.5rem 0}
+.panel ul{list-style:none;margin:0;padding:0}
+.panel li a{display:block;padding:.7rem 1.2rem;font-weight:700}
+.panel li a small{display:block;font-weight:400;color:var(--dark)}
+.panel li a:hover{background:var(--light);color:var(--dark)}
+.panel .none{padding:.7rem 1.2rem;margin:0;font-size:.95rem}
+.panel .all{border-top:2px solid var(--light);margin-top:.4rem;padding-top:.4rem}
+@media(max-width:40rem){.menu{width:100%}.menu summary{width:100%}.panel{position:static;width:100%}}
+
+/* Highlighted events: cards marked data-featured="false" are listed in the menus only */
+.event[data-featured="false"]{display:none}
+.event .cat{display:flex;align-items:center;font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:.5rem}
+.event .cat::before{content:"";width:.8rem;height:.8rem;background:var(--blue);margin-right:.5rem}
+.event[data-category="Global Training"] .cat::before{background:var(--mid);clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%)}
+.event[data-category="Virtual Courses"] .cat::before{background:none;border:3px solid var(--blue)}
+.event[data-category="MOOCs"] .cat::before{background:var(--dark)}
+
+/* Chevron-square bullet, taken from the brand's square pattern language */
+.sq{display:inline-block;width:.9rem;height:.9rem;background:var(--blue);margin-right:.6rem;vertical-align:baseline}
+.sq.frame{background:none;border:3px solid var(--blue)}
+.sq.chev{background:var(--mid);clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%)}
+
+.regions{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:1.5rem 0}
+.regions div{background:var(--white);padding:1rem 1.1rem;border-left:8px solid var(--blue)}
+.regions strong{display:block;font-size:1.2rem;color:var(--blue)}
+
+/* Course cards: one colour for all, as the brand discourages colour coding */
+.courses{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));margin:2rem 0 0;padding:0;list-style:none}
+.course{background:var(--white);border:2px solid var(--blue);padding:1.4rem;display:flex;flex-direction:column}
+.course .where{font-size:.95rem;font-weight:700;color:var(--blue);margin-bottom:.5rem}
+.course p{flex:1}
+.course a::after{content:"";display:inline-block;width:.6em;height:.8em;margin-left:.5em;background:var(--blue);clip-path:polygon(0 0,50% 0,100% 50%,50% 100%,0 100%,50% 50%)}
+.course a:hover::after{background:var(--dark)}
+
+.res{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:2rem}
+.res h3{color:var(--dark)}
+.res p{margin:0}
+
+.reuse{background:var(--blue);color:var(--white);padding:2rem;max-width:46rem}
+.reuse a{color:var(--yellow)}
+.reuse a:hover{color:var(--white)}
+.reuse p:last-child{margin-bottom:0}
+
+footer{background:var(--dark);color:var(--light);padding:3rem 0}
+footer .wrap{display:grid;gap:2rem;grid-template-columns:1fr}
+@media(min-width:48rem){footer .wrap{grid-template-columns:1.2fr 1fr}}
+footer a{color:var(--white)}
+footer a:hover{color:var(--yellow)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+footer h2{color:var(--white);font-size:1.3rem}
+footer small{display:block;margin-top:1rem;font-size:.85rem;max-width:34rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Scientific Training and Events, home">
+      <img src="https://avatars.githubusercontent.com/u/339134704?s=200&v=4" alt="Wellcome Sanger Institute logo" width="64" height="64">
+      <span>Scientific Training and Events<br>Wellcome Sanger Institute</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#events">Highlighted events</a>
+      <a href="#resources">Resources</a>
+      <a href="#reuse">Reuse and cite</a>
+      <a href="#contact">Get involved</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Leading the way in genomics training</h1>
+        <p>We fund, develop and deliver courses, conferences and events on genomics in research and healthcare, in person and online. The materials from each course are published here for you to learn from and reuse.</p>
+        <div class="btns">
+          <a class="btn main" href="#events">Browse events</a>
+          <a class="btn" href="https://coursesandconferences.wellcomeconnectingscience.org/our-events/courses/">Apply for a course</a>
+        </div>
+      </div>
+      <svg class="pattern" id="pattern" viewBox="0 0 312 240" role="img" aria-label="Decorative pattern of squares"></svg>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap split">
+      <div>
+        <h2>Our purpose</h2>
+        <p>To amplify scientific excellence, so scientists can deliver the Wellcome Sanger Institute’s mission and speed up real-world impact.</p>
+      </div>
+      <div>
+        <p>We design and deliver training, conferences and workshops that build scientific skills and open up the Institute’s knowledge and tools to more people. That ranges from local skills workshops to global genomics training.</p>
+        <div class="regions">
+          <div><strong>Asia</strong>Regional genomics courses</div>
+          <div><strong>Africa</strong>Workshops with local partners</div>
+          <div><strong>Latin America</strong>Training for research communities</div>
+        </div>
+        <p>Our work supports researchers, trainers, educators and scientific communities at every stage of their genomics journey.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="browse" id="browse">
+    <div class="wrap">
+      <h2>Browse events by category</h2>
+      <div class="menus" id="menus"></div>
+    </div>
+  </div>
+
+  <section id="events">
+    <div class="wrap">
+      <h2>Highlighted events</h2>
+      <p>Three events to start with. Each has its own repository with the landing page, practical exercises and data. You can find every event in the category menus above.</p>
+      <ul class="courses">
+        <li class="course event" data-featured="true" data-category="Global Training" data-where="Africa, 2027">
+          <span class="cat">Global Training</span>
+          <span class="where">Africa, 2027</span>
+          <h3>Human gut microbiome metagenomics</h3>
+          <p>Build skills in metagenomics, bioinformatics and data interpretation to advance maternal and child health research.</p>
+          <a href="https://github.com/WSITraining/Human_Gut_Microbiome_Metagenomics_Africa_2027">Open the materials</a>
+        </li>
+        <li class="course event" data-featured="true" data-category="Global Training" data-where="Asia, 2027">
+          <span class="cat">Global Training</span>
+          <span class="where">Asia, 2027</span>
+          <h3>Antimicrobial resistance</h3>
+          <p>Learn how whole-genome sequencing and bioinformatics help us understand antimicrobial resistance.</p>
+          <a href="https://github.com/WSITraining/Antimicrobial_Resistance_Asia_2027">Open the materials</a>
+        </li>
+        <li class="course event" data-featured="false" data-category="Global Training" data-where="Malawi, 2027">
+          <span class="cat">Global Training</span>
+          <span class="where">Malawi, 2027</span>
+          <h3>KidneyGenAfrica</h3>
+          <p>The second KidneyGenAfrica workshop, run in partnership with the Scientific Training and Events team.</p>
+          <a href="https://github.com/WSITraining/KidneyGenAfrica_Malawi_2027">Open the materials</a>
+        </li>
+        <li class="course event" data-featured="true" data-category="Hinxton Courses" data-where="2027">
+          <span class="cat">Hinxton Courses</span>
+          <span class="where">2027</span>
+          <h3>Long-read sequencing</h3>
+          <p>From sample to solution: master long-read sequencing workflows.</p>
+          <a href="https://github.com/WSITraining/Long_read_sequencing_2027">Open the materials</a>
+        </li>
+        <li class="course event" data-featured="false" data-category="Hinxton Courses" data-where="Open course">
+          <span class="cat">Hinxton Courses</span>
+          <span class="where">Open course</span>
+          <h3>Cancer genomic epidemiology</h3>
+          <p>Understand mutational signatures of cancer to inform prevention.</p>
+          <a href="https://github.com/WSITraining/Cancer_Genomic_Epidemiology">Open the materials</a>
+        </li>
+        <li class="course event" data-featured="false" data-category="Hinxton Courses" data-where="Open course">
+          <span class="cat">Hinxton Courses</span>
+          <span class="where">Open course</span>
+          <h3>Genome sequence analysis</h3>
+          <p>Teaching materials for analysing genome sequence data.</p>
+          <a href="https://github.com/WSITraining/Genome-Sequence-Analysis">Open the materials</a>
+        </li>
+      </ul>
+      <p style="margin-top:2rem"><a href="https://github.com/WSITraining/.github/blob/main/README.md">See the full repository index</a></p>
+    </div>
+  </section>
+
+  <section id="resources" class="tint">
+    <div class="wrap">
+      <h2>What you will find in each repository</h2>
+      <div class="res">
+        <div><h3><span class="sq"></span>Course materials</h3><p>Slides, notes and practical exercises.</p></div>
+        <div><h3><span class="sq frame"></span>Workflows</h3><p>Training workflows and analysis resources you can run yourself.</p></div>
+        <div><h3><span class="sq chev"></span>Setup guides</h3><p>Informatics setup instructions, so your computer is ready for the practicals.</p></div>
+        <div><h3><span class="sq"></span>Templates</h3><p>Workshop templates and supporting documentation for trainers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reuse">
+    <div class="wrap">
+      <h2>Reuse and cite</h2>
+      <div class="reuse">
+        <p>Course data are free to reuse and adapt with attribution, under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</p>
+        <p>Each course landing page has a Zenodo DOI, so you can cite it in a publication or list it on your CV.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Learn more at sanger.ac.uk</h2>
+      <p>Apply for a course or find out about upcoming events on the Scientific Training and Events website.</p>
+      <p><a href="https://coursesandconferences.wellcomeconnectingscience.org/">Scientific Training and Events website</a></p>
+      <small>Wellcome Sanger Institute, Wellcome Genome Campus, Hinxton, Cambridge CB10 1SA, United Kingdom. Genome Research Limited is a charity registered in England, number 1021457.</small>
+    </div>
+    <ul>
+      <li><a href="https://www.sanger.ac.uk/">Wellcome Sanger Institute</a></li>
+      <li><a href="https://uk.linkedin.com/company/sangerscientifictrainingandevents">LinkedIn</a></li>
+      <li><a href="https://www.youtube.com/c/WellcomeGenomeCampusCoursesandConferences">YouTube</a></li>
+      <li><a href="https://bsky.app/profile/eventswcs.bsky.social">Bluesky</a></li>
+      <li><a href="https://github.com/WSITraining">GitHub organisation</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* Decorative square pattern: solid squares, a frame square and a chevron square,
+   in the Sanger palette only. */
+(function(){
+  var svg=document.getElementById("pattern"); if(!svg) return;
+  var NS="http://www.w3.org/2000/svg", s=48, cols=6, rows=5;
+  // . empty  b blue  m medium  l light  y yellow  f frame  c chevron
+  var map=[
+    "..lb.m",
+    ".mbf.l",
+    "bl.myb",
+    ".cb.lm",
+    "mb.lb."
+  ];
+  var fill={b:"#2D3A87",m:"#597FBA",l:"#B2C9D3",y:"#FBC02D"};
+  map.forEach(function(row,r){
+    row.split("").forEach(function(k,c){
+      if(k===".") return;
+      var x=c*(s+6), y=r*(s+6), el;
+      if(k==="f"){
+        el=document.createElementNS(NS,"rect");
+        el.setAttribute("x",x+3);el.setAttribute("y",y+3);
+        el.setAttribute("width",s-6);el.setAttribute("height",s-6);
+        el.setAttribute("fill","none");el.setAttribute("stroke","#B2C9D3");el.setAttribute("stroke-width","6");
+      }else if(k==="c"){
+        el=document.createElementNS(NS,"polygon");
+        el.setAttribute("points",[x,y,x+s*.6,y,x+s,y+s/2,x+s*.6,y+s,x,y+s,x+s*.4,y+s/2].join(" "));
+        el.setAttribute("fill","#597FBA");
+      }else{
+        el=document.createElementNS(NS,"rect");
+        el.setAttribute("x",x);el.setAttribute("y",y);
+        el.setAttribute("width",s);el.setAttribute("height",s);
+        el.setAttribute("fill",fill[k]);
+      }
+      svg.appendChild(el);
+    });
+  });
+})();
+
+/* Category menus, built from the data-category attributes on the event cards.
+   To add an event, add a card with the right data-category and it appears in both places. */
+(function(){
+  var host=document.getElementById("menus"); if(!host) return;
+  var SITE="https://coursesandconferences.wellcomeconnectingscience.org/";
+  var cats=[
+    {name:"Hinxton Courses", all:SITE+"our-events/courses/", label:"See all Hinxton courses"},
+    {name:"Global Training", all:SITE, label:"See all Global Training"},
+    {name:"Virtual Courses", all:SITE, label:"See all virtual courses"},
+    {name:"MOOCs",           all:SITE, label:"See all online courses"}
+  ];
+  var cards=[].slice.call(document.querySelectorAll(".event"));
+  var menus=[];
+  cats.forEach(function(c,i){
+    var items=cards.filter(function(el){return el.getAttribute("data-category")===c.name;});
+    var d=document.createElement("details"); d.className="menu";
+    var sm=document.createElement("summary");
+    sm.appendChild(document.createTextNode(c.name));
+    var n=document.createElement("span"); n.className="count"; n.textContent="("+items.length+")";
+    sm.appendChild(n); d.appendChild(sm);
+    var panel=document.createElement("div"); panel.className="panel";
+    if(items.length){
+      var ul=document.createElement("ul");
+      items.forEach(function(el){
+        var li=document.createElement("li"), a=document.createElement("a"), sub=document.createElement("small");
+        a.href=el.querySelector("a").href;
+        a.appendChild(document.createTextNode(el.querySelector("h3").textContent));
+        sub.textContent=el.getAttribute("data-where"); a.appendChild(sub);
+        li.appendChild(a); ul.appendChild(li);
+      });
+      panel.appendChild(ul);
+    }else{
+      var p=document.createElement("p"); p.className="none";
+      p.textContent="No events listed here yet."; panel.appendChild(p);
+    }
+    var all=document.createElement("p"); all.className="none all";
+    var al=document.createElement("a"); al.href=c.all; al.textContent=c.label;
+    all.appendChild(al); panel.appendChild(all);
+    d.appendChild(panel); host.appendChild(d); menus.push(d);
+    d.addEventListener("toggle",function(){
+      if(d.open) menus.forEach(function(o){ if(o!==d) o.open=false; });
+    });
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape") menus.forEach(function(o){
+      if(o.open){ o.open=false; o.querySelector("summary").focus(); }
+    });
+  });
+  document.addEventListener("click",function(e){
+    if(!host.contains(e.target)) menus.forEach(function(o){o.open=false;});
+  });
+})();
+</script>
+</body>
+</html>
